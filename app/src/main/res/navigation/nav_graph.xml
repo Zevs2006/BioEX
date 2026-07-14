@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.bioexam.ui.home.HomeFragment"
+        android:label="Главная">
+        <action
+            android:id="@+id/action_homeFragment_to_ticketsFragment"
+            app:destination="@id/ticketsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_testFragment"
+            app:destination="@id/testFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_favoritesFragment"
+            app:destination="@id/favoritesFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_statisticsFragment"
+            app:destination="@id/statisticsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ticketsFragment"
+        android:name="com.example.bioexam.ui.tickets.TicketsFragment"
+        android:label="Билеты">
+        <action
+            android:id="@+id/action_ticketsFragment_to_ticketDetailFragment"
+            app:destination="@id/ticketDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ticketDetailFragment"
+        android:name="com.example.bioexam.ui.tickets.TicketDetailFragment"
+        android:label="Детали билета">
+        <argument
+            android:name="ticketId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/testFragment"
+        android:name="com.example.bioexam.ui.test.TestFragment"
+        android:label="Тест" />
+
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.example.bioexam.ui.favorites.FavoritesFragment"
+        android:label="Избранное" />
+
+    <fragment
+        android:id="@+id/statisticsFragment"
+        android:name="com.example.bioexam.ui.statistics.StatisticsFragment"
+        android:label="Статистика" />
+
+</navigation>
